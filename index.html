@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontrol LED via Thingspeak</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f3f4f6;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .led-control {
+      margin: 20px 0;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .on {
+      background: #22c55e;
+      color: white;
+    }
+    .on:hover {
+      background: #16a34a;
+    }
+    .off {
+      background: #ef4444;
+      color: white;
+    }
+    .off:hover {
+      background: #b91c1c;
+    }
+    #status {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+    <h1>Kontrol LED via ThingSpeak</h1>
+
+  <div class="led-control">
+    <h2>LED 1</h2>
+    <button class="on" onclick="setLED(1,1)">ON</button>
+    <button class="off" onclick="setLED(1,0)">OFF</button>
+  </div>
+
+  <div class="led-control">
+    <h2>LED 2</h2>
+    <button class="on" onclick="setLED(2,1)">ON</button>
+    <button class="off" onclick="setLED(2,0)">OFF</button>
+  </div>
+
+  <p id="status">Status: Menunggu perintah...</p>
+
+  <script>
+    const WRITE_API_KEY = "CQP7NYSK5IZ8IN8D";
+    const BASE_URL = "https://api.thingspeak.com/update";
+
+    async function setLED(field, value) {
+      const url = `${BASE_URL}?api_key=${WRITE_API_KEY}&field${field}=${value}`;
+      document.getElementById("status").innerText = `Mengirim perintah LED${field} = ${value}...`;
+
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          document.getElementById("status").innerText = `✅ LED${field} berhasil diubah ke ${value === 1 ? "ON" : "OFF"}`;
+        } else {
+          document.getElementById("status").innerText = "❌ Gagal mengirim data ke ThingSpeak!";
+        }
+      } catch (err) {
+        document.getElementById("status").innerText = "⚠️ Error koneksi: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
