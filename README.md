@@ -118,7 +118,7 @@ This project is open source and available for personal and commercial use.
 
 ## 👤 Author
 
-**Agung Budisan** - [GitHub](https://github.com/agungbudisan)
+**@agungbudisan** - [GitHub](https://github.com/agungbudisan)
 
 ## 🤝 Contributing
 
@@ -134,5 +134,3 @@ Contributions are welcome! Feel free to:
 - [JavaScript Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
 
 ---
-
-**Made with ❤️ for IoT enthusiasts**
